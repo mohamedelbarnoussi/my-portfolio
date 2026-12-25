@@ -1,0 +1,84 @@
+.skills {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 760px;
+    margin: 16px auto 48px;
+    padding: 0 16px;
+    list-style: none;
+
+    @media (max-width: 700px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 90px;
+    padding: 12px;
+    background: linear-gradient(180deg, #0e1c41, #152a63);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-8px) scale(1.04);
+      border-color: var(--brand);
+      box-shadow: 0 0 20px -4px var(--brand);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      animation: none !important;
+      opacity: 1;
+    }
+  }
+
+  &__icon {
+    width: 54px;
+    height: 54px;
+    margin: 10px auto;
+    transition: transform 0.3s ease;
+  }
+
+  &__name {
+    color: #d5d9e6;
+    font-family: "Raleway", sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+}
+
+.skills__title {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: 0 16px;
+  color: #fff;
+  font-size: 22px;
+}
+
+.skills__group.is-visible .skills__card {
+  opacity: 1;
+  animation: card-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+
+.skills__card:hover .skills__icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+}
