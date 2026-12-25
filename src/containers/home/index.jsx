@@ -4,7 +4,7 @@ import { Animate } from "react-simple-animate";
 function Home() {
   const navigate=useNavigate();
   const handleVavigateToContactMePage=()=>{
-    navigate("/contact")
+    navigate("/about")
   }
   return (
     <section className="home">

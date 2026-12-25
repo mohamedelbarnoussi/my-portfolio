@@ -1,8 +1,14 @@
+import { BsInfoCircleFill } from "react-icons/bs";
+import PageHeadeContent from "../../components/pageHeaderContent";
+
 function Skills() {
   return (
-    <div>
-      Skills page
-    </div>
+    
+      <section id="about" className="about">
+        <PageHeadeContent  headerText="Skills" icon={<BsInfoCircleFill size={40}/>} />
+
+      </section>
+  
   );
 }
 
