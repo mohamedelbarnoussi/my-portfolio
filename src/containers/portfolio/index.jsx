@@ -1,8 +1,14 @@
+import { BsInfoCircleFill } from "react-icons/bs";
+import PageHeadeContent from "../../components/pageHeaderContent";
+
 function Portfolio() {
   return (
     <div>
-        portfolio page
-      
+      <section id="about" className="about">
+        <PageHeadeContent headerText="portfolio" icon={<BsInfoCircleFill size={40} />} />
+
+      </section>
+
     </div>
   );
 }

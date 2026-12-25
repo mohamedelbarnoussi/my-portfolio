@@ -1,17 +1,17 @@
-import { Link } from "react-router-dom";
 import { FaBars } from "react-icons/fa";
 import { HiX } from "react-icons/hi";
 import { useState } from "react";
-import './styles.scss'
+import TooltipLink from "../TooltipLink";
+import "./styles.scss";
 
 const data = [
-    { label: 'HOME', to: '/' },
-    { label: 'ABOUT ME', to: '/about' },
-    { label: 'SKILLS', to: '/skills' },
-    { label: 'CONTACT', to: '/contact' },
-    { label: 'RESUME', to: '/resume' },
-    { label: 'PORTFOLIO', to: '/portfolio' }
-]
+    { label: "HOME", to: "/" },
+    { label: "ABOUT ME", to: "/about" },
+    { label: "SKILLS", to: "/skills" },
+    { label: "CONTACT", to: "/contact" },
+    { label: "RESUME", to: "/resume" },
+    { label: "PORTFOLIO", to: "/portfolio" }
+];
 
 function Navbar() {
     const [toggleIcon, setToggleIcon] = useState(false);
@@ -20,16 +20,16 @@ function Navbar() {
     return (
         <div>
             <nav className="navbar">
-                <ul className={`navBar__container__menu ${toggleIcon ? 'active' : ''}`}>
-                    {data.map((item, key) => (
-                        <li key={key} className="navBar__container__menu__item">
-                            <Link
+                <ul className={`navBar__container__menu ${toggleIcon ? "active" : ""}`}>
+                    {data.map((item) => (
+                        <li key={item.to} className="navBar__container__menu__item">
+                            <TooltipLink
                                 to={item.to}
+                                end={item.to === "/"}
+                                label={item.label}
                                 className="navBar__container__menu__item__links"
                                 onClick={() => setToggleIcon(false)}
-                            >
-                                {item.label}
-                            </Link>
+                            />
                         </li>
                     ))}
                 </ul>

@@ -1,7 +1,13 @@
+import { BsInfoCircleFill } from "react-icons/bs";
+import PageHeadeContent from "../../components/pageHeaderContent";
+
 function Resume() {
   return (
     <div>
-      Resume page
+      <section id="about" className="about">
+        <PageHeadeContent  headerText="Resume" icon={<BsInfoCircleFill size={40}/>} />
+
+      </section>
     </div>
   );
 }
